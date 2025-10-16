@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revista Estudiantil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #F5EFEB 0%, #C8D9E6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .magazine-container {
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(47, 65, 86, 0.3);
+            max-width: 1200px;
+            width: 100%;
+            overflow: hidden;
+            padding: 40px;
+        }
+
+        .gallery-wrapper {
+            background-color: #F5EFEB;
+              display: flex;
+              justify-content: center; 
+              align-items: center;     
+              width: 100%;
+              height: 100%;
+              margin: 0;
+              padding: 0;
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: center;   
+            align-items: center;       
+            background-color: #FFFFFF;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(28, 46, 74, 0.15);
+        }
+
+
+        .image-placeholder {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: linear-gradient(135deg, #C8D9E6 0%, #567CBD 100%);
+            border: 4px solid #52677D;
+            transition: all 0.3s ease;
+        }
+
+        .image-placeholder:hover {
+            background: linear-gradient(135deg, #567CBD 0%, #2F4156 100%);
+            transform: scale(1.01);
+            border-color: #2F4156;
+        }
+
+        .image-placeholder.active {
+            display: block;
+        }
+
+        .image-placeholder.hidden {
+            display: none;
+        }
+
+        .navigation {
+            display: flex;
+              justify-content: center;
+              gap: 30px; 
+              position: absolute;
+              bottom: 20px; 
+              left: 50%;
+              transform: translateX(-50%);
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #567CBD 0%, #2F4156 100%);
+            color: #FFFFFF;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(86, 124, 189, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-button:hover:not(:disabled) {
+            background: linear-gradient(135deg, #2F4156 0%, #1C2E4A 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(86, 124, 189, 0.4);
+        }
+
+        .nav-button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .nav-button:disabled {
+            background: linear-gradient(135deg, #52677D 0%, #52677D 100%);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .footer {
+            background-color: #1C2E4A;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 15px;
+        }
+
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #52677D;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: #567CBD;
+            transform: scale(1.5);
+        }
+
+        .dot:hover {
+            background-color: #C8D9E6;
+        }
+
+
+            .gallery-wrapper {
+                position: relative;
+                  background-color: #f6efe9; 
+                  padding-bottom: 100px; 
+            }
+            .page {
+              position: relative;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+            }
+
+            .navigation {
+                display: flex;
+                justify-content: center; 
+                align-items: center;   
+                gap: 30px;
+                margin-top: 25px;    
+            }
+
+            .nav-button {
+                 padding: 12px 35px;
+                  border: none;
+                  border-radius: 30px;
+                  font-weight: bold;
+                  color: white;
+                  cursor: pointer;
+                  font-size: 16px;
+            }
+            #prevBtn {
+              background-color: #a0a0a0;
+            }
+
+            #nextBtn {
+              background: linear-gradient(to right, #3c5a99, #1e3a8a);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="magazine-container">
+        <div class="gallery-wrapper">
+            <div class="image-container">
+                <div class="image-placeholder active" data-page="1"> <img src="WhatsApp Image 2025-10-15 at 10.41.38 PM.jpeg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="2"> <img src="902bc7e5-0f0b-4ef8-845a-0632578d42b8.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="3"> <img src="7ff6b559-9c69-45e7-b203-51572f749e84.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="4"> <img src="eca4eb8d-4219-40e5-9f56-5a592b76a6bd.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="5"> <img src="e193d722-5ff6-48c0-9008-5bd5c35a70ea.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="6"> <img src="2a6f1ed2-83ae-44c1-956a-f1f953b437ae.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="7"> <img src="2d8d6d9c-948e-4a62-ab06-8c9077f99c51.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="8"> <img src="cc35931a-c188-4d88-a757-adb8f7dd2c82.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="9"> <img src="7ab34a0a-54b2-4a30-b2b6-167b36ab5071.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="10"> <img src="5bb6dfb7-6691-4d9f-b955-1a1d1a9c3e16.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="11"> <img src="0ba3eb29-975f-4847-8677-ce4dab8ceaad.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="12"> <img src="25ea8984-fd64-4e4c-b736-205eda22e423.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="13"> <img src="bfd450f2-6ad2-4dd5-b014-df7caa020c3c.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="14"> <img src="bd3da477-c0da-4452-87e4-3e148092ab8a.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="15"> <img src="a21e4ff0-4ad9-4d4a-8c77-bc329e89f8d5.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="16"> <img src="142d6b54-cf74-46e3-8937-171a5ad7fb7e.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="17"> <img src="b6d77966-5e18-44fb-aca0-c960827e5b85.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="18"> <img src="5922ff39-ff8b-4bb8-b263-94763440c3fc.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="19"> <img src="1df0a6ab-6a0c-4fba-af51-ffbd3d628074.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="20"> <img src="3e99912b-4901-4cf2-bc0c-d514c550c648.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="21"> <img src="db57bd81-61c2-45c6-b081-d1c17be9dca3.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="22"> <img src="5193276d-96e6-4c7b-806b-753c671cb2e5.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="23"> <img src="c3ee3d48-3b7a-4b7f-8b9f-c39aeed29acc.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="24"> <img src="9645fe3f-b4b3-46fe-a9f6-e1991baa2d66.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="25"> <img src="11c6b524-fdbb-478e-9b30-3ee33d14bfb1.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="26"> <img src="f7144cb1-7d36-412e-bf7c-512fd6af07c3.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="27"> <img src="611666d8-b09d-42b7-b77b-1adcd0122cf3.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="28"> <img src="88ba5e25-df9e-49b6-bf40-631441529190.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="29"> <img src="b286c2fc-9ca0-4851-9f8d-d57340cf2af2.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="30"> <img src="8ade7f84-cb0c-439b-b35c-c4c42fa39739.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="31"> <img src="6f1bb257-5d5a-45b4-951b-af034ced280a.jpg" width="500"></div>
+                <div class="image-placeholder hidden" data-page="32"> <img src="5fcbe833-9313-4ac6-9eae-c13d619c8469.jpg" width="500"></div>
+                 <div class="image-placeholder hidden" data-page="32"> <img src="ccb21865-0865-47c1-a15a-35905751222a.jpg" width="500"></div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button" id="prevBtn" onclick="changePage(-1)">← Anterior</button>
+                <button class="nav-button" id="nextBtn" onclick="changePage(1)">Siguiente →</button>
+        </div>
+    </div>
+        <div class="footer">
+                <div class="dots-container" id="dotsContainer"></div>
+            </div>
+        </div>
+    <script>
+        let currentPage = 1;
+        const totalPages = 33;
+
+        function initDots() {
+            const dotsContainer = document.getElementById('dotsContainer');
+            for (let i = 1; i <= totalPages; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (i === 1 ? ' active' : '');
+                dot.onclick = () => goToPage(i);
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updatePage() {
+            const placeholders = document.querySelectorAll('.image-placeholder');
+            placeholders.forEach((placeholder, index) => {
+                if (index + 1 === currentPage) {
+                    placeholder.classList.remove('hidden');
+                    placeholder.classList.add('active');
+                } else {
+                    placeholder.classList.remove('active');
+                    placeholder.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages;
+
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                if (index + 1 === currentPage) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function changePage(direction) {
+            const newPage = currentPage + direction;
+            if (newPage >= 1 && newPage <= totalPages) {
+                currentPage = newPage;
+                updatePage();
+            }
+        }
+
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                updatePage();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changePage(-1);
+            if (e.key === 'ArrowRight') changePage(1);
+        });
+
+        initDots();
+        updatePage();
+    </script>
+</body>
+</html>
